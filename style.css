@@ -1,0 +1,459 @@
+/* ============== GLOBAL ====================
+removes default margin and padding from all elements */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Body: for all pages */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f9;
+    line-height: 1.5;
+}
+
+/* ============== HEADER ====================
+fixed dark blue header. Uses 'flex' to align logo, nav, and 'Sign In' button.*/
+
+header {
+    color: white;
+    background-color: #0b365a;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+header .logo h1 {
+    font-size: x-large;
+}
+
+/* Navigation: horizontal list of links */
+nav ul {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+/* hover and active states highlight the current page */
+nav a:hover,
+nav a.active {
+    background: rgb(41, 85, 188);
+}
+
+/* ==== SIGN IN BUTTON ==== */
+.btn-sign {
+    background-color: #0066cc;
+    color: white;
+    font-weight: bold;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-sign:hover {
+    background-color: #8cb8e7;
+    color: #050e17;
+    font-weight: bold;
+}
+
+/* ====== Section ====== */
+section {
+    padding: 10px 20px;
+    max-width: 2000px;
+    margin: 0 auto;
+}
+
+section h2 {
+    color: #0b365a;
+    border-bottom: 3px solid rgb(10, 87, 155);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+section img {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 20px;
+    margin-top: 15px;
+}
+
+/* ======= ABOUT/PROBLEM ======== */
+.context {
+    background: rgb(167, 246, 255);
+    color: rgb(0, 0, 0);
+}
+
+.context h2 {
+    color: #0b365a;
+}
+
+/* ======== Cards SOLUTION ========= */
+.cards {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 20px black;
+    border-left: 4px solid #2066ab;
+}
+
+.card h3 {
+    color: #0b365a;
+    margin-bottom: 10px;
+}
+
+/* ========= Table ========== */
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    background-color: #d0f2f4;
+    border-radius: 8px;
+}
+
+th {
+    background-color: #333;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid white;
+    color: rgb(10, 23, 34);
+    font-weight: 500;
+}
+
+/* ====== MULTIMEDIA ======= */
+.media video {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 0 auto;
+}
+
+.QR img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 20px auto;
+}
+
+.calendar img,
+.graph img {
+    width: 100%;
+    margin: auto;
+    display: block;
+    max-width: 800px;
+}
+
+/* ====== FOOTER ====== */
+footer {
+    background-color: #0b365a;
+    color: aliceblue;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ========== FORM  =========== */
+.form {
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+.form label {
+    margin-bottom: 10px;
+    display: block;
+    font-weight: bold;
+    color: #0b365a;
+}
+
+.form input,
+.form textarea,
+.form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d0f2f4;
+    border-radius: 5px;
+    font-size: medium;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* country code dropdown is narrower than other fields. */
+#countryCode {
+    width: 85px;
+    padding: 10px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+    vertical-align: top;
+}
+
+.btn-submit {
+    display: inline-block;
+    background: #08af7d;
+    color: white;
+    border-radius: 6px;
+    padding: 12px 45px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.btn-submit:hover {
+    background: #30a266;
+}
+
+/* ===== Note ===== */
+.note {
+    background: #fff8e1;
+    padding: 12px 18px;
+    border-left: 5px solid #f09a19;
+    border-radius: 0 5px 5px 0;
+    margin: 15px 0;
+}
+
+/* ========== TABS =========== */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 20px 0;
+    border-bottom: 2px solid #044f99;
+    padding-bottom: 10px;
+    justify-content: center;
+}
+
+.tab-btn,
+.btn-cal,
+.btn-graph {
+    background: #e3ecf5;
+    color: #0a223a;
+    border: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    border-radius: 5px 5px 0 0;
+    font-size: small;
+    transition: background 0.3s;
+}
+
+.tab-btn:hover,
+.btn-cal:hover,
+.btn-graph:hover {
+    background: #cce0ff;
+}
+
+/* '.active' class highlights the currently selected tab or button. */
+.tab-btn.active,
+.btn-cal.active,
+.btn-graph.active {
+    background: #0066cc;
+    color: white;
+}
+
+/* Hide all tab contents by default. */
+.tab-content {
+    display: none;
+}
+
+/* Only the .active one is shown. */
+.tab-content.active {
+    display: block;
+}
+
+
+/* ===== MOCKUPS (prototype screen) ======= */
+.mockup-screen {
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 8px 20px;
+    padding-bottom: 1px;
+}
+
+.mockup-header {
+    font-size: large;
+    font-weight: bold;
+    background: #0a223a;
+    color: white;
+    padding: 15px 25px;
+}
+
+.mockup-body {
+    padding: 15px 25px;
+    color: #0b365a;
+    border-bottom: 3px solid rgb(10, 87, 155);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+}
+
+.mockup-body label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #0a223a;
+}
+
+.mockup-body input {
+    border-radius: 4px;
+    border: 1px solid #e3ecf5;
+    padding: 8px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+.mockup-table {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+/* ======= DASHBOARD TAB ======== */
+.dashboard {
+    padding: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.dash-card {
+    background-color: #d0f2f4;
+    padding: 20px;
+    margin: 5px;
+    text-align: center;
+    border-radius: 10px;
+    font-size: large;
+    border: 1px solid darkcyan;
+}
+
+/* ==== NOTIFICATION TAB (cards) ==== */
+.notification-card {
+    background: #d0f2f4;
+    padding: 15px 20px;
+    margin: 15px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #152432;
+    transition: background 0.3s;
+}
+
+.notification-info strong {
+    color: #0b365a;
+    font-size: large;
+}
+
+.notification-info p {
+    color: #333;
+    font-size: medium;
+    margin-top: 5px;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-taken {
+    background-color: #08af7d;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: small;
+    transition: background 0.3s;
+}
+
+.btn-taken:hover {
+    background-color: #199c56;
+}
+
+.btn-missed {
+    background-color: #e30c0c;
+    color: white;
+    border: none;
+    font-weight: bold;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: small;
+    transition: background 0.3s;
+}
+
+.btn-missed:hover {
+    background-color: #bd3010;
+}
+
+.btn-icon {
+    background: #1165bf;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    border: none;
+    padding: 5px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-icon:hover {
+    background: #009874;
+    color: rgb(255, 255, 255);
+}
+
+
+/* ===== MEDICATION TAB BUTTONS ===== */
+.btn-sync,
+.btn-add {
+    background: #0066cc;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0px 0px 20px 10px;
+}
+
+.btn-add:hover {
+    background: #446687;
+    color: rgb(249, 249, 249);
+}
+
+/* ===== REPORTS ===== */
+.btn-download {
+    display: flex;
+    margin: 10px auto;
+    background: #00b894;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-download:hover {
+    background: #009874;
+}

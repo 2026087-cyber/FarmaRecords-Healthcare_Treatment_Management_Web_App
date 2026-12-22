@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DemoProfessional - PharmaRecords</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Shared Javascript file with tab, graph, and toggle function. -->
+    <script src="validation.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>PharmaRecords</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="demoPatient.html">Patient Interface</a></li>
+                <li><a href="demoProfessional.html" class="active">Professional Interface</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="btn-sign" href="signin.html">Sign In</a>
+    </header>
+    <main>
+        <h2>Doctor Interface</h2>
+        <p class="note">This is just a prototype interface.</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('tab-search', this)">Patient Search</button>
+            <button class="tab-btn" onclick="showTab('tab-patient', this)">Patient View</button>
+            <button class="tab-btn" onclick="showTab('tab-adherence', this)">Adherence</button>
+        </div>
+
+        <!-- TAB1: PATIENT SEARCH
+         Search input + list of patients.'Open' button calls showTab() to jump to "Patient View" -->
+        <div id="tab-search" class="tab-content active">
+            <div class="mockup-screen">
+                <div class="mockup-header">Dr. Cardenas - Cardiology</div>
+                <div class="mockup-body">
+                    <label for="search"> Search patient by name or ID:</label>
+                    <input type="text" placeholder="Enter name or ID">
+                    <br><br>
+                    <div class="mockup-body">
+                        <h4>Your Patients</h4>
+                    </div>
+                    <div class="mockup-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Last Visit</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Carlos Fleto</td>
+                                    <td>69</td>
+                                    <td>28 Sep 2026</td>
+                                    <td><button class="btn-icon" onclick="showTab('tab-patient')">Open ></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Karol Dance</td>
+                                    <td>72</td>
+                                    <td>30 Sep 2026</td>
+                                    <td><button class="btn-icon">Open ></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB2: PATIENT VIEW
+         Shows the doctor's prescriptions and full history. -->
+        <div id="tab-patient" class="tab-content">
+            <div class="mockup-screen">
+                <div class="mockup-header">Patient: Carlos Fleto</div>
+                <div class="mockup-body">
+                    <h4>Current Treatment (Cardiology)</h4>
+                </div>
+                <button class="btn-add">+ Add Medication</button>
+                <div class="mockup-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dose</th>
+                                <th>Schedule</th>
+                                <th>Prescribed by</th>
+                                <th>Comment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ramipril</td>
+                                <td>5 mg</td>
+                                <td>Evening</td>
+                                <td>Dr. Cardenas</td>
+                                <td>Check BP weekly.</td>
+                                <td><button class="btn-icon">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Atorvastatin</td>
+                                <td>20 mg</td>
+                                <td>Afternoon</td>
+                                <td>Dr. Cardenas</td>
+                                <td>Report muscle pain.</td>
+                                <td><button class="btn-icon">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Aspirin</td>
+                                <td>75 mg</td>
+                                <td>Evening PM</td>
+                                <td>Dr. Cardenas</td>
+                                <td>Antiplatelet therapy.</td>
+                                <td><button class="btn-icon">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TAB3: OTHER SPECIALTIES (read-only for non-GP doctors)-->
+                <div class="mockup-body">
+                    <h4>Other Specialities (Read-only if not GP)</h4>
+                </div>
+                <div class="mockup-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dose</th>
+                                <th>Specialty</th>
+                                <th>Prescribed by</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Metformin</td>
+                                <td>500 mg</td>
+                                <td>Endocrinology</td>
+                                <td>Dr.Cardenas</td>
+                            </tr>
+                            <tr>
+                                <td>Vitamin D</td>
+                                <td>1000 IU</td>
+                                <td>Geriatrics</td>
+                                <td>Dr. Murphy</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TAB3: FULL MEDICATION HISTORY -->
+                <div class="mockup-body">
+                    <h3>Full Medication History</h3>
+                </div>
+                <div class="mockup-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Dose</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                                <th>Comment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ramipril</td>
+                                <td>5 mg</td>
+                                <td>Jun 2024</td>
+                                <td>Active</td>
+                                <td>Check BP weekly.</td>
+                            </tr>
+                            <tr>
+                                <td>Atorvastatin</td>
+                                <td>20 mg</td>
+                                <td>Mar 2024</td>
+                                <td>Active</td>
+                                <td>Report muscle pain.</td>
+                            </tr>
+                            <tr>
+                                <td>Metformin</td>
+                                <td>500 mg</td>
+                                <td>Jan 2024</td>
+                                <td>Active</td>
+                                <td>Take with breakfast.</td>
+                            </tr>
+                            <tr>
+                                <td>Omeprazol</td>
+                                <td>20 mg</td>
+                                <td>Aug 2025</td>
+                                <td>Inactive</td>
+                                <td>Suspended Jan 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Amoxicillin</td>
+                                <td>500 mg</td>
+                                <td>Dec 2025</td>
+                                <td>Inactive</td>
+                                <td>Completed.</td>
+                            </tr>
+                            <tr>
+                                <td>Aspirin</td>
+                                <td>75 mg</td>
+                                <td>Sep 2024</td>
+                                <td>Inactive</td>
+                                <td>Discontinued.</td>
+                            </tr>
+                            <tr>
+                                <td>Vitamin D</td>
+                                <td>1000 IU</td>
+                                <td>Apr 2024</td>
+                                <td>Active</td>
+                                <td>Daily supplement.</td>
+                            </tr>
+                            <tr>
+                                <td>Simvastatin</td>
+                                <td>40 mg</td>
+                                <td>Nov 2023</td>
+                                <td>Inactive</td>
+                                <td>Switched to Atorvastatina.</td>
+                            </tr>
+                            <tr>
+                                <td>Warfarin</td>
+                                <td>5 mg</td>
+                                <td>May 2023</td>
+                                <td>Inactive</td>
+                                <td>Discontinued.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- TAB3: ADHERENCE
+         Same graph function as Patient page (showGraph) -->
+        <div id="tab-adherence" class="tab-content">
+            <div class="mockup-screen">
+                <div class="mockup-header">Adherence</div>
+                <div class="mockup-body">
+                    <p><strong>Average adherence:</strong> 83%</p>
+                </div>
+                <div>
+                    <button class="btn-graph active" onclick="showGraph('daily', this)">Daily</button>
+                    <button class="btn-graph" onclick="showGraph('weekly', this)">Weekly</button>
+                    <button class="btn-graph" onclick="showGraph('monthly', this)">Monthly</button>
+                    <button class="btn-graph" onclick="showGraph('yearly', this)">Yearly</button>
+                </div>
+                <div class="graph">
+                    <img id="daily" src="media/daily.png" alt="Daily Adherence" style="display: block;" width="100%">
+                    <img id="weekly" src="media/weekly.png" alt="Weekly Adherence" style="display: none;" width="100%">
+                    <img id="monthly" src="media/monthly.png" alt="Monthly Adherence" style="display: none;"
+                        width="100%">
+                    <img id="yearly" src="media/yearly.png" alt="Yearly Adherence" style="display: none;" width="100%">
+                </div>
+                <div class="mockup-body">
+                    <h4>Per Active Medication</h4>
+                </div>
+                <table class="mockup-table">
+                    <thead>
+                        <tr>
+                            <th>Medication</th>
+                            <th>Adberence</th>
+                            <th>Analyze</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ramipril 5mg</td>
+                            <td>81%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                        <tr>
+                            <td>Atorvastatin 20mg</td>
+                            <td>78%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                        <tr>
+                            <td>Metformin 500mg</td>
+                            <td>92%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-download">Download PDF Report</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PharmaRecords | St. James's Hospital, Dublin</p>
+    </footer>
+
+
+</body>
+
+</html>

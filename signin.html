@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - PharmaRecords Prototype</title>
+
+    <!-- Internal CSS for this page only. -->
+    <style>
+        /* GLOBAL RESET */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Body centers the card vertically and horizontally */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e1ecf7;
+            color: #323131;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ==== HOME LINK =====
+        top-left link back to Home */
+        .top-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #123d61;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .top-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ==== MAIN ====
+        white card container */
+        .signin-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .signin-card h1 {
+            font-size: x-large;
+            color: #0d385c;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .signin-card h2 {
+            font-size: large;
+            font-weight: 500;
+            color: rgb(67, 67, 67);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .signin-card form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ==== FIELDS ==== */
+        .field label {
+            color: #454141;
+            font-size: medium;
+            font-weight: 600;
+        }
+
+        .field input,
+        .field select {
+            padding: 10px 12px;
+            border: 1px solid #cfc5c5;
+            border-radius: 6px;
+            font-size: medium;
+            font-family: inherit;
+            transition: border-color 0.3s, border-shadow 0.3s;
+        }
+
+        /* ====== Submit Button ===== */
+        .signin-card button {
+            margin-top: 10px;
+            padding: 12px;
+            background: #0d385c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: large;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .signin-card button:hover {
+            background: #2078b3;
+        }
+    </style>
+    <!-- Shared Javascript file with tab, graph, and toggle function. -->
+    <script src="validation.js"></script>
+</head>
+
+<body>
+    <a class="top-link" href="home.html">← Home</a>
+    <main class="signin-card">
+        <h1>PharmaRecords</h1>
+        <h2>Welcome - Sign in to continue</h2>
+        <!-- Form calls signin() on submit. The function validates fields
+         and redirects the user based on their username (doctor, patient, guest) -->
+        <form id="signin" onsubmit="return signIn()">
+            <div class="field">
+                <label for="hospital">Medical Institution</label>
+                <select name="hospital" id="hospital">
+                    <option value="">Select your Institution</option>
+                    <option value="hospital">St. James's Hospital</option>
+                    <option value="hospital">St. Beaumont Hospital</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="username">Username<label>
+                        <input type="text" id="username" name="username" placeholder="Username">
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="text" id="password" name="password" placeholder="Password">
+            </div>
+            <button type="submit" id="btn-signin">Enter</button>
+
+        </form>
+    </main>
+</body>
+
+</html>

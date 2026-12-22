@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DemoPatient - PharmaRecords</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Shared Javascript file with tab, graph, and toggle function. -->
+    <script src="validation.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>PharmaRecords</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="demoPatient.html" class="active">Patient Interface</a></li>
+                <li><a href="demoProfessional.html">Professional Interface</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="btn-sign" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+        <h2>Patient Interface</h2>
+        <p class="note">This is just a prototype interface.</p>
+
+        <!-- TABS
+         each button calls showTab() with the id of the content to display.
+         'this' keyword passes the clicked button so it can be highlighted. -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('tab-dashboard', this)">Dashboard</button>
+            <button class="tab-btn" onclick="showTab('tab-notifications', this)">Notifications</button>
+            <button class="tab-btn" onclick="showTab('tab-meds', this)">Medications</button>
+            <button class="tab-btn" onclick="showTab('tab-reports', this)">Reports</button>
+            <button class="tab-btn" onclick="showTab('tab-sos', this)">Emergency QR</button>
+        </div>
+
+        <!-- TAB1: DASHBOARD
+         shown by default (class 'active'). -->
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="mockup-screen">
+                <div class="mockup-header">Welcome, Alvaro Aravena </div>
+                <div class="mockup-body">
+                    <div class="dashboard">
+                        <div class="dash-card"><strong>Notifications</strong><br>3 pending</div>
+                        <div class="dash-card"><strong>Medications</strong><br>3 active</div>
+                        <div class="dash-card"><strong>Reports</strong><br>View Adherence</div>
+                        <div class="dash-card"><strong>Emergency QR</strong><br>Generate QR</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TAB2: NOTIFICATIONS
+         each card has Taken/NotTaken button and a Comment toggle. -->
+        <div id="tab-notifications" class="tab-content">
+            <div class="mockup-screen">
+                <div class="mockup-header"> Medication Reminders - Today</div>
+                <div class="mockup-body">
+                    <p class="note">You have pending medication. Please confirm if you have taken them.</p>
+
+                    <!-- Notification 1: pending -->
+                    <div class="notification-card" id="notif-1">
+                        <div class="notification-info">
+                            <strong>Metformin 500mg</strong>
+                            <p>Scheduled: 08:00 - Dose: 1 tablet</p>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-taken">Taken</button>
+                            <button class="btn-missed">Not Taken</button>
+                            <button class="btn-icon" onclick="toggleHide('metformin')">Comment</button>
+                            <div class="comment" id="metformin" style="display: none;">Take with breakfast.</div>
+                        </div>
+                    </div>
+
+
+                    <!-- Notification 2: pending -->
+                    <div class="notification-card" id="notif-2">
+                        <div class="notification-info">
+                            <strong>Atorvastatin 20mg</strong>
+                            <p>Scheduled: 12:00 PM - Dose: 1 tablet</p>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-taken">Taken</button>
+                            <button class="btn-missed">Not taken</button>
+                            <button class="btn-icon" onclick="toggleHide('atorvastatin')">Comment</button>
+                            <div class="comment" id="atorvastatin" style="display: none;">Report muscle pain.</div>
+                        </div>
+                    </div>
+
+                    <!-- Notification 3 -->
+                    <div class="notification-card" id="notif-3">
+                        <div class="notification-info">
+                            <strong>Ramipril 5mg</strong>
+                            <p>Scheduled: 08:00 PM - Dose: 1 tablet</p>
+                        </div>
+                        <div class="notification-actions">
+                            <button class="btn-taken">Taken</button>
+                            <button class="btn-missed">Not taken</button>
+                            <button class="btn-icon" onclick="toggleHide('ramipril')">Comment</button>
+                            <div class="comment" id="ramipril" style="display: none;">Check BP weekly.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB3: MEDICATIONS
+         contains active treatment, calendar, and full history tables. -->
+        <div id="tab-meds" class="tab-content">
+
+            <!-- 3.1 Active Treatment -->
+            <div class="mockup-screen">
+                <div class="mockup-header">Medications</div>
+                <div class="mockup-body">
+                    <h3>Active Treatment</h3>
+                </div>
+                <div class="mockup-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medication</th>
+                                <th>Dose</th>
+                                <th>Schedule</th>
+                                <th>Prescribed by</th>
+                                <th>Comment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Metformin</td>
+                                <td>500 mg</td>
+                                <td>08:00 AM</td>
+                                <td>Dr. Smith (Endocrinology)</td>
+                                <td><button class="btn-icon" title="Doctor's comment">💬</button></td>
+                            </tr>
+                            <tr>
+                                <td>Atorvastatin</td>
+                                <td>20 mg</td>
+                                <td>12:00 PM</td>
+                                <td>Dr. Cardenas (Cardiology)</td>
+                                <td><button class="btn-icon" title="Doctor's comment">💬</button></td>
+                            </tr>
+                            <tr>
+                                <td>Ramipril</td>
+                                <td>5 mg</td>
+                                <td>08:00 PM</td>
+                                <td>Dr. Cardenas (Cardiology)</td>
+                                <td><button class="btn-icon" title="Doctor's comment">💬</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 3.2 CALENDAR
+                 buttons call showClick() only to highlight the active button -->
+                <div class="mockup-body">
+                    <h3>Medication Calendar</h3>
+                </div>
+                <div class="calendar">
+                    <button class="btn-cal" onclick="showClick(this)">Day</button>
+                    <button class="btn-cal" onclick="showClick(this)">Week</button>
+                    <button class="btn-cal active" onclick="showClick(this)">Month</button>
+                    <br>
+                    <img src="media/calendar.png" alt="Illustrative Calendar Image"><br>
+                    <button class="btn-sync" style="margin-top: 15px;">Sync with Google Calendar</button>
+                </div>
+
+
+                <!-- 3.3 FULL HISTORY TABLE-->
+                <div class="mockup-body">
+                    <h3>Full Medication History</h3>
+                </div>
+                <div class="mockup-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Dose</th>
+                                <th>Start Date</th>
+                                <th>Status</th>
+                                <th>Comment</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ramipril</td>
+                                <td>5 mg</td>
+                                <td>Jun 2024</td>
+                                <td>Active</td>
+                                <td>Check BP weekly.</td>
+                            </tr>
+                            <tr>
+                                <td>Atorvastatin</td>
+                                <td>20 mg</td>
+                                <td>Mar 2024</td>
+                                <td>Active</td>
+                                <td>Report muscle pain.</td>
+                            </tr>
+                            <tr>
+                                <td>Metformin</td>
+                                <td>500 mg</td>
+                                <td>Jan 2024</td>
+                                <td>Active</td>
+                                <td>Take with breakfast.</td>
+                            </tr>
+                            <tr>
+                                <td>Omeprazol</td>
+                                <td>20 mg</td>
+                                <td>Aug 2025</td>
+                                <td>Inactive</td>
+                                <td>Suspended Jan 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Amoxicillin</td>
+                                <td>500 mg</td>
+                                <td>Dec 2025</td>
+                                <td>Inactive</td>
+                                <td>Completed.</td>
+                            </tr>
+                            <tr>
+                                <td>Aspirin</td>
+                                <td>75 mg</td>
+                                <td>Sep 2024</td>
+                                <td>Inactive</td>
+                                <td>Discontinued.</td>
+                            </tr>
+                            <tr>
+                                <td>Vitamin D</td>
+                                <td>1000 IU</td>
+                                <td>Apr 2024</td>
+                                <td>Active</td>
+                                <td>Daily supplement.</td>
+                            </tr>
+                            <tr>
+                                <td>Simvastatin</td>
+                                <td>40 mg</td>
+                                <td>Nov 2023</td>
+                                <td>Inactive</td>
+                                <td>Switched to Atorvastatina.</td>
+                            </tr>
+                            <tr>
+                                <td>Warfarin</td>
+                                <td>5 mg</td>
+                                <td>May 2023</td>
+                                <td>Inactive</td>
+                                <td>Discontinued.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- TAB4: REPORTS
+         Graph buttons call showGraph() to switch between daily/weekly/monthly/yearly images. -->
+        <div id="tab-reports" class="tab-content">
+            <div class="mockup-screen">
+                <div class="mockup-header">Adherence</div>
+                <div class="mockup-body">
+                    <h3><strong>Average adherence:</strong> 83%</h3>
+                </div>
+                <div>
+                    <button class="btn-graph active" onclick="showGraph('daily', this)">Daily</button>
+                    <button class="btn-graph" onclick="showGraph('weekly', this)">Weekly</button>
+                    <button class="btn-graph" onclick="showGraph('monthly', this)">Monthly</button>
+                    <button class="btn-graph" onclick="showGraph('yearly', this)">Yearly</button>
+                </div>
+                <div class="graph">
+                    <img id="daily" src="media/daily.png" alt="Daily Adherence" style="display: block;" width="100%">
+                    <img id="weekly" src="media/weekly.png" alt="Weekly Adherence" style="display: none;" width="100%">
+                    <img id="monthly" src="media/monthly.png" alt="Monthly Adherence" style="display: none;"
+                        width="100%">
+                    <img id="yearly" src="media/yearly.png" alt="Yearly Adherence" style="display: none;" width="100%">
+                </div>
+                <div class="mockup-body">
+                    <h3>Per Active Medication</h3>
+                </div>
+                <table class="mockup-table">
+                    <thead>
+                        <tr>
+                            <th>Medication</th>
+                            <th>Adberence</th>
+                            <th>Analyze</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ramipril 5mg</td>
+                            <td>81%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                        <tr>
+                            <td>Atorvastatin 20mg</td>
+                            <td>78%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                        <tr>
+                            <td>Metformin 500mg</td>
+                            <td>92%</td>
+                            <td><button class="btn-icon">Analyze</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button class="btn-download">Download PDF Report</button>
+            </div>
+        </div>
+
+        <!-- TAB5: EMERGENCY QR
+         Shows emergency profile and QR code for quick medical access. -->
+        <div id="tab-sos" class="tab-content">
+            <div class="mockup-screen">
+                <div class="mockup-header">Emergency Profile</div>
+                <div class="mockup-body">
+                    <ul>
+                        <li><strong>Name</strong> Carlos Fleto</li>
+                        <li><strong>Age:</strong> 43</li>
+                        <li><strong>Hospital:</strong> St. Jame's Hospital, Dublin.</li>
+                        <li><strong>Referring Doctor:</strong> Dr. Cardenas - Cardiology</li>
+                        <li><strong>Emergency Contact:</strong> Sergio Fleto - +353 866488351</li>
+                    </ul>
+                    <div class="QR">
+                        <img src="media/qrcode.png" alt="Emergency QR">
+                    </div>
+                </div>
+                <button class="btn-download">Download QR</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PharmaRecords | St. James's Hospital, Dublin</p>
+    </footer>
+</body>
+
+</html>

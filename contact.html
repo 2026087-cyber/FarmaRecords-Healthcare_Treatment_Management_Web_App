@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - PharmaRecords</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Shared Javascript file with tab, graph, and toggle function. -->
+    <script src="validation.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <h1>PharmaRecords</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="demoPatient.html">Patient Interface</a></li>
+                <li><a href="demoProfessional.html">Professional Interface</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="btn-sign" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+        <h2>Contact Us</h2>
+        <p>Please complete the form below with your details and let us know how we can help.
+            Select de typo of enquiry and enter your message in the space provided.</p>
+
+        <!-- ==== Contact Form =====
+         onsubmit="return validateForm()" calls the JS function when submit is clicked.
+         If validateForm() returns false, the form is not submitted. -->
+        <form id="contactForm" onsubmit="return validateForm()">
+
+            <!-- Name Field: validated to allow only letters and spaces. -->
+            <div class="form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" placeholder="Only letter and spaces">
+            </div>
+            <!-- Email Field: validated with a regex to require a valid format -->
+            <div class="form">
+                <label for="email">Email:</label>
+                <input type="text" id="email" placeholder="example@email.com">
+            </div>
+            <!-- Phone Field: country code dropdown + 9-10 digit numeric input -->
+            <div class="form">
+                <label for="phone">Phone Number:</label>
+                <select name="countryCode" id="countryCode">
+                    <option value="ireland">+353</option>
+                    <option value="chile">+56</option>
+                    <option value="mexico">+52</option>
+                </select>
+                <input type="text" id="phone" placeholder="9 or 10 digits">
+            </div>
+            <!-- Type of consult: must be selected -->
+            <div class="form">
+                <label for="type">Type Consult:</label>
+                <select name="type" id="type">
+                    <option value="general">General Consult</option>
+                    <option value="gp">GP</option>
+                    <option value="specialist">Cardiology</option>
+                </select>
+            </div>
+            <!-- Message Field: must not be empty -->
+            <div class="form">
+                <label for="message">Your Message:</label>
+                <textarea name="message" id="message" placeholder="Write your query here..."></textarea>
+            </div>
+
+            <div>
+                <button type="submit" class="btn-submit">Submit</button>
+            </div>
+
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PharmaRecords | St. James's Hospital, Dublin
+    </footer>
+
+</body>
+
+</html>

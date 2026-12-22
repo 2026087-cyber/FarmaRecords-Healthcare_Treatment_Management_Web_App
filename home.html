@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - PharmacyReport Prototype</title>
+    <!-- Link to the shared external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ==== Header ==== 
+     contains logo, navigation menu, and Sign In button-->
+    <header>
+        <div class="logo">
+            <h1>PharmaRecords</h1>
+        </div>
+        <nav>
+            <!-- navigation list allows the user to move betwwen pages 
+             the 'active' class highlights the current page-->
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="demoPatient.html">Patient Interface</a></li>
+                <li><a href="demoProfessional.html">Professional Interface</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a class="btn-sign" href="signin.html">Sign In</a>
+    </header>
+
+    <main>
+        <!-- ======= About Section ======= 
+         uses the 'context' class to give it a distinct background -->
+        <section class="context">
+            <h2>About</h2>
+            <p>PharmaRecords helps patients, caregivers and doctors manage complex
+                medication regimens and improve adherence.</p>
+        </section>
+        <!-- ==== Problem Section ====
+         explains the current situation with the real-workd problem  -->
+        <section class="problem">
+            <h2>Problem</h2>
+            <p>Polypharmacy - the simultaneous use of five or more medications - affects millions of elderly patients
+                worldwide.
+                Low adherence leads to complications, hospitalisation, and increased healthcare costs.</p>
+            <img src="https://blog.sefh.es/wp-content/uploads/2020/01/Copia-de-Sin-t%C3%ADtulo13.png"
+                alt="PolyPharmacy">
+        </section>
+        <!-- ==== Solution ====
+         Explains the benefits for each user with this website -->
+        <section class="solution">
+            <h2>Solution</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Professional Doctor</h3>
+                    <p>Prescribe by specialty, register medications, view adherence graphs, and manage patient
+                        treatments in real time.</p>
+                </div>
+                <div class="card">
+                    <h3>Patients</h3>
+                    <p>Receive reminders, receive reminders, access pharmacological history, and generate emergency QR
+                        profile.</p>
+                </div>
+                <div class="card">
+                    <h3>Caregivers</h3>
+                    <p>Support loved ones by tracking medication intake and receiving alerts.</p>
+                </div>
+            </div>
+        </section>
+        <br>
+
+        <!-- ==== Roles Table ====
+         Explains how the website works for the users. -->
+        <section>
+            <div class="roles">
+                <h2>Roles and Permissions</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Can Do</th>
+                            <th>Cannot Do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Doctor (GP)</td>
+                            <td>View full medication history, prescribe</td>
+                            <td>Modify patient intake history</td>
+                        </tr>
+                        <tr>
+                            <td>Specialist Doctor</td>
+                            <td>Prescribe within specialty, view adherence</td>
+                            <td>Modify other specialties' prescriptions</td>
+                        </tr>
+                        <tr>
+                            <td>Patient</td>
+                            <td>View treatment, log intake, add , generate emergency QR</td>
+                            <td>Change prescribed dosages</td>
+                        </tr>
+                        <tr>
+                            <td>Caregiver</td>
+                            <td>Assist with logging, receive alerts</td>
+                            <td>Modify prescriptions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- ==== Video Section ====
+         Includes the video demo explaining the code and website. -->
+        <section class="media">
+            <h2>Video Demo</h2>
+            <video controls autoplay>
+                <source src="media/demo.mp4" type="video/mp4">
+            </video>
+        </section>
+    </main>
+    <!-- === Footer ===
+     displays copyright and hospital affiliation -->
+    <footer>
+        <p>&copy; 2026 PharmaRecords | St. James's Hospital, Dublin</p>
+    </footer>
+</body>
+
+</html>
